@@ -1,0 +1,26 @@
+name: Weekly Hall Check-in
+
+on:
+  schedule:
+    - cron: '0 17 * * 1'  # Every Monday at 17:00 UTC = 12:00pm EST
+  workflow_dispatch:        # Allows manual trigger from GitHub Actions tab
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GROUPME_BOT_ID: ${{ secrets.GROUPME_BOT_ID }}
+        run: python bot.py
